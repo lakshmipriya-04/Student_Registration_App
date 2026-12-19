@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Student Registration</h1>
+    <p>Enter your details to register</p>
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+    <form method="POST">
+        <label>Full Name</label>
+        <input type="text" name="name"
+               placeholder="Enter your name" required>
+        <label>Email Address</label>
+        <input type="email" name="email"
+               placeholder="Enter your email" required>
+        <label>Phone Number</label>
+        <input type="tel" name="phone"
+               placeholder="Enter phone number" required>
+        <label>Department</label>
+        <select name="department" required>
+            <option value="">Select Department</option>
+            <option value="AIML">AIML</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="IT">IT</option>
+        </select>
+        <label>Year of Study</label>
+        <select name="year" required>
+            <option value="">Select Year</option>
+            <option value="First Year">First Year</option>
+            <option value="Second Year">Second Year</option>
+            <option value="Third Year">Third Year</option>
+            <option value="Fourth Year">Fourth Year</option>
+        </select>
+        <button type="submit">
+            Register Student
+        </button>
+    </form>
+    <h2>Registered Students</h2>
+    <div class="table-wrapper">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Department</th>
+                <th>Year</th>
+            </tr>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.phone }}</td>
+                <td>{{ student.department }}</td>
+                <td>{{ student.year }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">
+                    No students registered yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+</body>
+</html>
